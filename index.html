@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generative Landscapes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <div class="frame">
+      <canvas id="stage" width="1600" height="1000"></canvas>
+    </div>
+    <aside class="controls">
+      <h1>Landscapes</h1>
+      <p class="muted">Seeded generative pen-style scenes.</p>
+
+      <div class="row">
+        <label>Seed</label>
+        <input id="seed" type="text" inputmode="numeric" />
+        <button id="regen" title="Regenerate (R)">Regenerate</button>
+      </div>
+
+      <fieldset>
+        <legend>Composition</legend>
+        <label class="check"><input type="checkbox" data-layer="sky" checked /> Sky</label>
+        <label class="check"><input type="checkbox" data-layer="sun" checked /> Sun / Moon</label>
+        <label class="check"><input type="checkbox" data-layer="clouds" checked /> Clouds</label>
+        <label class="check"><input type="checkbox" data-layer="mountains" checked /> Mountains</label>
+        <label class="check"><input type="checkbox" data-layer="water" checked /> Water</label>
+        <label class="check"><input type="checkbox" data-layer="flora" checked /> Flora</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <label class="radio"><input type="radio" name="mode" value="day" checked /> Day</label>
+        <label class="radio"><input type="radio" name="mode" value="night" /> Night</label>
+      </fieldset>
+
+      <div class="row">
+        <button id="save">Save PNG</button>
+      </div>
+
+      <p class="hint">Press <kbd>R</kbd> to regenerate, <kbd>S</kbd> to save.</p>
+    </aside>
+  </main>
+
+  <script src="src/rng.js"></script>
+  <script src="src/utils.js"></script>
+  <script src="src/layers/sky.js"></script>
+  <script src="src/layers/sun.js"></script>
+  <script src="src/layers/clouds.js"></script>
+  <script src="src/layers/mountains.js"></script>
+  <script src="src/layers/water.js"></script>
+  <script src="src/layers/flora.js"></script>
+  <script src="src/landscape.js"></script>
+</body>
+</html>
